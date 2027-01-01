@@ -1,27 +1,150 @@
 {
-  "title": "SceneryStack Template",
+  "title": "PID Controller",
   "screens": {
-    "sim": "Sim"
+    "proportional": "Proportional",
+    "integralDerivative": "Integral and Derivative",
+    "stressTest": "Stress Test"
+  },
+  "common": {
+    "correct": "Yes.",
+    "incorrect": "Not quite.",
+    "proportionalGain": "Proportional gain",
+    "integralGain": "Integral gain",
+    "derivativeGain": "Derivative gain",
+    "proportionalGainPattern": "{{value}} W/°C",
+    "integralGainPattern": "{{value}} W/(°C·s)",
+    "derivativeGainPattern": "{{value}} W·s/°C",
+    "degreesPattern": "{{value}} °C",
+    "secondsPattern": "{{value}} s",
+    "showPrevious": "Show previous run",
+    "temperatureTitle": "Temperature (°C)",
+    "powerTitle": "Power (W)",
+    "time": "Time (s)",
+    "water": "Water",
+    "target": "Target",
+    "sensor": "Sensor",
+    "power": "Plate",
+    "heatLoss": "Heat loss",
+    "targetPattern": "Target: {{value}} °C",
+    "waterPattern": "Water: {{value}} °C",
+    "sensorPattern": "Sensor: {{value}} °C",
+    "powerPattern": "Plate: {{value}} W",
+    "heatLossPattern": "Heat loss: {{value}} W",
+    "lidOpens": "Lid opens",
+    "coldWaterArrives": "Cold water added",
+    "results": "Results",
+    "thisRun": "This run",
+    "previousRun": "Previous run",
+    "goal": "Goal",
+    "finalError": "Final error",
+    "overshoot": "Overshoot",
+    "settlingTime": "Settling time",
+    "recoveryTime": "Recovery time",
+    "neverSettled": "did not settle",
+    "noDisturbance": "no disturbance",
+    "trippedPattern": "The water left the range from 0 to 80 °C after {{time}} s, and the safety switch ended the run."
+  },
+  "proportional": {
+    "targetTemperature": "Target",
+    "heatLossRate": "Heat loss rate",
+    "question": "The temperature settles:",
+    "below": "below the target",
+    "at": "at the target",
+    "above": "above the target",
+    "instructions": "The room is at 20 °C. Predict, then press play.",
+    "settlesBelowPattern": "The water settles {{error}} °C below the target. It loses {{power}} W to the room, and the plate supplies that much only because there is an error. With no error, the power would be zero.",
+    "settlesAbovePattern": "The water settles {{error}} °C above the target. It gains {{power}} W from the room, and the plate removes that much only because there is an error. With no error, the power would be zero.",
+    "staysAt": "The target is the temperature of the room, so no heat is lost and no power is needed."
+  },
+  "integralDerivative": {
+    "proportionalTerm": "Proportional",
+    "integralTerm": "Integral",
+    "derivativeTerm": "Derivative",
+    "disturbance": "After 120 s:",
+    "none": "nothing happens",
+    "openLid": "the lid opens",
+    "addColdWater": "cold water is added",
+    "instructions": "Play. Then add some integral gain, and after that some derivative gain. Compare the runs.",
+    "notSettled": "The temperature is still changing when the run ends.",
+    "steadyErrorPattern": "The water stays {{error}} °C below the target. There is no integral term to remove this error.",
+    "creepingPattern": "The water is still {{error}} °C from the target. The integral term is removing the error, but slowly.",
+    "onTargetPattern": "The water reaches the target. The integral term now supplies {{power}} W, with almost no error."
+  },
+  "stressTest": {
+    "stresses": "Add stresses:",
+    "noise": "Noisy sensor",
+    "delay": "Sensor 2 s late",
+    "powerLimit": "Power limit of 400 W",
+    "antiWindup": "Stop integral at the limit",
+    "request": "Asked for",
+    "limit": "Limit",
+    "instructions": "Meet all three goals with every stress on. The lid opens after 120 s.",
+    "atMostPattern": "at most {{value}}",
+    "lateDeviation": "Largest error, last 60 s",
+    "timeAtLimit": "Time at power limit",
+    "goalsMetPattern": "Goals met: {{count}} of 3.",
+    "passed": "The controller passed the stress test!",
+    "addStresses": "Now switch on the stresses that are still off.",
+    "windup": "While the plate was at its limit, the integral term kept growing, and then pushed the water past the target. This is called windup.",
+    "adviseOvershoot": "The water went too far past the target. Try more derivative gain or less integral gain.",
+    "adviseTolerance": "The water was not close enough to the target at the end. Check whether it was creeping or swinging.",
+    "adviseLimitTime": "The plate spent too long at its limit. Look at what the controller asked for, and lower a gain."
   },
   "a11y": {
-    "sim": {
+    "common": {
+      "resetAllHelp": "Returns this screen to its starting state.",
+      "resetAll": "Screen reset.",
+      "stepBack": "Step Backward",
+      "timePattern": "{{time}} s.",
+      "statePattern": "Water at {{temperature}} °C. Plate at {{power}} W.",
+      "waiting": "The controller is waiting to start.",
+      "running": "The run is under way.",
+      "proportionalGainHelp": "Sets the power for each degree of error.",
+      "integralGainHelp": "Sets how fast the power builds up while an error lasts.",
+      "derivativeGainHelp": "Sets how strongly the plate resists a changing temperature.",
+      "showPreviousHelp": "Keeps the last finished run in the graph and the results."
+    },
+    "proportional": {
       "screenSummary": {
-        "playArea": "The play area shows the main simulation content.",
-        "controlArea": "The control area has a Reset All button that returns the simulation to its starting state.",
-        "interactionHint": "Explore the simulation by interacting with its controls."
+        "playArea": "The play area shows a cup of water on a plate that heats or cools it, graphs of temperature and power against time, and a table of results.",
+        "controlArea": "The control area has the target, the proportional gain, the heat loss, and a prediction of where the temperature settles.",
+        "interactionHint": "Predict where the temperature settles, then play."
       },
-      "currentDetails": "The simulation is in its initial state.",
+      "currentDetailsPattern": "The target is {{target}} °C. The proportional gain is {{gain}} and the heat loss rate is {{heatLoss}} watts per degree. {{progress}}",
       "controls": {
-        "exampleControl": "Example control",
-        "resetAllHelp": "Returns the simulation to its starting state."
+        "targetHelp": "Sets the temperature that the controller aims for.",
+        "heatLossHelp": "Sets the heat that the water loses for each degree above the room.",
+        "questionHelp": "Your prediction is locked in when the run starts."
+      }
+    },
+    "integralDerivative": {
+      "screenSummary": {
+        "playArea": "The play area shows a cup of water on a plate, a graph of its temperature, a graph of the three terms that add up to the power of the plate, and a table of results.",
+        "controlArea": "The control area has the three gains and a disturbance halfway through the run.",
+        "interactionHint": "Play with proportional gain alone. Then add integral gain, and then derivative gain."
       },
-      "responses": {
-        "resetAll": "Simulation reset to its initial state."
+      "currentDetailsPattern": "The target is 60 °C. The proportional gain is {{proportional}}, the integral gain {{integral}} and the derivative gain {{derivative}}. After 120 s: {{disturbance}}. {{progress}}",
+      "controls": {
+        "disturbanceHelp": "Chooses what upsets the temperature halfway through the run."
+      }
+    },
+    "stressTest": {
+      "screenSummary": {
+        "playArea": "The play area shows a cup of water on a plate, graphs of temperature and power, and a table that compares the run with three goals. The lid opens after 120 s.",
+        "controlArea": "The control area has the three gains, an option to stop the integral at the power limit, and three stresses to add.",
+        "interactionHint": "Play, then add one stress at a time and retune. The goals are an overshoot of at most 3 °C, an error of at most 1 °C in the last 60 s, and at most 45 s at the power limit."
+      },
+      "currentDetailsPattern": "The target is 60 °C. The proportional gain is {{proportional}}, the integral gain {{integral}} and the derivative gain {{derivative}}. Switched on: {{stresses}}. {{progress}}",
+      "noStresses": "no stresses",
+      "controls": {
+        "noiseHelp": "Adds small random errors to every reading.",
+        "delayHelp": "The controller sees the temperature of 2 seconds ago.",
+        "powerLimitHelp": "The plate can heat or cool with 400 watts at most.",
+        "antiWindupHelp": "Keeps the integral term from growing while the plate is at its power limit."
       }
     }
   },
   "preferences": {
-    "title": "Simulation",
-    "exampleToggle": "Example Toggle"
+    "title": "Simulation"
   }
 }

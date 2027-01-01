@@ -12,15 +12,17 @@
 
 import { StringProperty } from "scenerystack/axon";
 import { Tandem } from "scenerystack/tandem";
-// seed:soak-imports:start
-import SimColors from "../../src/SimColors.js";
-import { SimScreen } from "../../src/sim-screen/SimScreen.js";
-// seed:soak-imports:end
+import { IntegralAndDerivativeScreen } from "../../src/integral-derivative/IntegralAndDerivativeScreen.js";
+import PIDControllerColors from "../../src/PIDControllerColors.js";
+import { ProportionalScreen } from "../../src/proportional/ProportionalScreen.js";
+import { StressTestScreen } from "../../src/stress-test/StressTestScreen.js";
 import { describeHeadlessSoak } from "../helpers/headlessSoak.js";
 
 describeHeadlessSoak({
-  // seed:soak-screens:start
-  screens: () => [new SimScreen({ name: new StringProperty("Sim"), tandem: Tandem.OPT_OUT })],
-  tracked: () => ({ SimColors }),
-  // seed:soak-screens:end
+  screens: () => [
+    new ProportionalScreen({ name: new StringProperty("Proportional"), tandem: Tandem.OPT_OUT }),
+    new IntegralAndDerivativeScreen({ name: new StringProperty("Integral and Derivative"), tandem: Tandem.OPT_OUT }),
+    new StressTestScreen({ name: new StringProperty("Stress Test"), tandem: Tandem.OPT_OUT }),
+  ],
+  tracked: () => ({ PIDControllerColors }),
 });

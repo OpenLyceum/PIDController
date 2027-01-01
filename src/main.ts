@@ -22,23 +22,34 @@ import "./brand.js";
 import { onReadyToLaunch, PreferencesModel, Sim } from "scenerystack/sim";
 import { Tandem } from "scenerystack/tandem";
 import { StringManager } from "./i18n/StringManager.js";
-import { SimPreferencesModel } from "./preferences/SimPreferencesModel.js";
-import { SimPreferencesNode } from "./preferences/SimPreferencesNode.js";
-import SimColors from "./SimColors.js";
-import { SimScreen } from "./sim-screen/SimScreen.js";
+import { IntegralAndDerivativeScreen } from "./integral-derivative/IntegralAndDerivativeScreen.js";
+import PIDControllerColors from "./PIDControllerColors.js";
+import { PIDControllerPreferencesModel } from "./preferences/PIDControllerPreferencesModel.js";
+import { PIDControllerPreferencesNode } from "./preferences/PIDControllerPreferencesNode.js";
+import { ProportionalScreen } from "./proportional/ProportionalScreen.js";
+import { StressTestScreen } from "./stress-test/StressTestScreen.js";
 
 onReadyToLaunch(() => {
   const stringManager = StringManager.getInstance();
 
-  // Simulation-specific preferences; initial values come from simQueryParameters.
-  const simPreferences = new SimPreferencesModel(Tandem.ROOT.createTandem("preferences"));
+  // Simulation-specific preferences; initial values come from pIDControllerQueryParameters.
+  const simPreferences = new PIDControllerPreferencesModel(Tandem.ROOT.createTandem("preferences"));
 
   const screens = [
-    new SimScreen({
-      // The screen name Property updates automatically when the locale changes
-      name: stringManager.getScreenNames().simStringProperty,
-      tandem: Tandem.ROOT.createTandem("simScreen"),
-      backgroundColorProperty: SimColors.backgroundColorProperty,
+    new ProportionalScreen({
+      name: stringManager.getScreenNames().proportionalStringProperty,
+      tandem: Tandem.ROOT.createTandem("proportionalScreen"),
+      backgroundColorProperty: PIDControllerColors.backgroundColorProperty,
+    }),
+    new IntegralAndDerivativeScreen({
+      name: stringManager.getScreenNames().integralDerivativeStringProperty,
+      tandem: Tandem.ROOT.createTandem("integralDerivativeScreen"),
+      backgroundColorProperty: PIDControllerColors.backgroundColorProperty,
+    }),
+    new StressTestScreen({
+      name: stringManager.getScreenNames().stressTestStringProperty,
+      tandem: Tandem.ROOT.createTandem("stressTestScreen"),
+      backgroundColorProperty: PIDControllerColors.backgroundColorProperty,
     }),
   ];
 
@@ -54,7 +65,7 @@ onReadyToLaunch(() => {
       simulationOptions: {
         customPreferences: [
           {
-            createContent: (tandem: Tandem) => new SimPreferencesNode(simPreferences, tandem),
+            createContent: (tandem: Tandem) => new PIDControllerPreferencesNode(simPreferences, tandem),
           },
         ],
       },

@@ -1,27 +1,150 @@
 {
-  "title": "Modèle de Simulation",
+  "title": "Régulateur PID",
   "screens": {
-    "sim": "Simulation"
+    "proportional": "Proportionnel",
+    "integralDerivative": "Intégrale et dérivée",
+    "stressTest": "Mise à l’épreuve"
+  },
+  "common": {
+    "correct": "Oui.",
+    "incorrect": "Pas tout à fait.",
+    "proportionalGain": "Gain proportionnel",
+    "integralGain": "Gain intégral",
+    "derivativeGain": "Gain dérivé",
+    "proportionalGainPattern": "{{value}} W/°C",
+    "integralGainPattern": "{{value}} W/(°C·s)",
+    "derivativeGainPattern": "{{value}} W·s/°C",
+    "degreesPattern": "{{value}} °C",
+    "secondsPattern": "{{value}} s",
+    "showPrevious": "Afficher l’essai précédent",
+    "temperatureTitle": "Température (°C)",
+    "powerTitle": "Puissance (W)",
+    "time": "Temps (s)",
+    "water": "Eau",
+    "target": "Consigne",
+    "sensor": "Capteur",
+    "power": "Plaque",
+    "heatLoss": "Pertes",
+    "targetPattern": "Consigne : {{value}} °C",
+    "waterPattern": "Eau : {{value}} °C",
+    "sensorPattern": "Capteur : {{value}} °C",
+    "powerPattern": "Plaque : {{value}} W",
+    "heatLossPattern": "Pertes : {{value}} W",
+    "lidOpens": "Le couvercle s’ouvre",
+    "coldWaterArrives": "Ajout d’eau froide",
+    "results": "Résultats",
+    "thisRun": "Cet essai",
+    "previousRun": "Essai précédent",
+    "goal": "Objectif",
+    "finalError": "Écart final",
+    "overshoot": "Dépassement",
+    "settlingTime": "Temps de stabilisation",
+    "recoveryTime": "Temps de rétablissement",
+    "neverSettled": "pas de stabilisation",
+    "noDisturbance": "aucune perturbation",
+    "trippedPattern": "L’eau est sortie de la plage de 0 à 80 °C après {{time}} s et l’interrupteur de sécurité a mis fin à l’essai."
+  },
+  "proportional": {
+    "targetTemperature": "Consigne",
+    "heatLossRate": "Taux de pertes",
+    "question": "La température se stabilise :",
+    "below": "sous la consigne",
+    "at": "à la consigne",
+    "above": "au-dessus de la consigne",
+    "instructions": "La pièce est à 20 °C. Prédisez, puis lancez l’essai.",
+    "settlesBelowPattern": "L’eau se stabilise {{error}} °C sous la consigne. Elle cède {{power}} W à la pièce, et la plaque les fournit seulement parce qu’il y a un écart. Sans écart, la puissance serait nulle.",
+    "settlesAbovePattern": "L’eau se stabilise {{error}} °C au-dessus de la consigne. Elle reçoit {{power}} W de la pièce, et la plaque les retire seulement parce qu’il y a un écart. Sans écart, la puissance serait nulle.",
+    "staysAt": "La consigne est la température de la pièce : aucune perte de chaleur et aucune puissance nécessaire."
+  },
+  "integralDerivative": {
+    "proportionalTerm": "Proportionnel",
+    "integralTerm": "Intégral",
+    "derivativeTerm": "Dérivé",
+    "disturbance": "Après 120 s :",
+    "none": "rien ne se passe",
+    "openLid": "le couvercle s’ouvre",
+    "addColdWater": "on ajoute de l’eau froide",
+    "instructions": "Lancez l’essai. Ajoutez du gain intégral, puis du gain dérivé. Comparez les essais.",
+    "notSettled": "La température varie encore à la fin de l’essai.",
+    "steadyErrorPattern": "L’eau reste {{error}} °C sous la consigne. Aucun terme intégral ne vient corriger cet écart.",
+    "creepingPattern": "L’eau est encore à {{error}} °C de la consigne. Le terme intégral corrige l’écart, mais lentement.",
+    "onTargetPattern": "L’eau atteint la consigne. Le terme intégral fournit maintenant {{power}} W, presque sans écart."
+  },
+  "stressTest": {
+    "stresses": "Ajoutez des difficultés :",
+    "noise": "Capteur bruité",
+    "delay": "Capteur en retard de 2 s",
+    "powerLimit": "Puissance limitée à 400 W",
+    "antiWindup": "Figer l’intégrale à la limite",
+    "request": "Demandée",
+    "limit": "Limite",
+    "instructions": "Atteignez les trois objectifs avec toutes les difficultés. Le couvercle s’ouvre après 120 s.",
+    "atMostPattern": "au plus {{value}}",
+    "lateDeviation": "Écart maximal, 60 dernières s",
+    "timeAtLimit": "Temps à la limite",
+    "goalsMetPattern": "Objectifs atteints : {{count}} sur 3.",
+    "passed": "Le régulateur a réussi l’épreuve !",
+    "addStresses": "Activez maintenant les difficultés restantes.",
+    "windup": "Pendant que la plaque était à sa limite, le terme intégral a continué de croître, puis a poussé l’eau au-delà de la consigne. C’est l’emballement intégral.",
+    "adviseOvershoot": "L’eau a trop dépassé la consigne. Essayez plus de gain dérivé ou moins de gain intégral.",
+    "adviseTolerance": "À la fin, l’eau n’était pas assez proche de la consigne. Voyez si elle s’en approchait lentement ou si elle oscillait.",
+    "adviseLimitTime": "La plaque est restée trop longtemps à sa limite. Regardez ce que le régulateur a demandé et baissez un gain."
   },
   "a11y": {
-    "sim": {
+    "common": {
+      "resetAllHelp": "Ramène cet écran à son état initial.",
+      "resetAll": "Écran réinitialisé.",
+      "stepBack": "Reculer d’un pas",
+      "timePattern": "{{time}} s.",
+      "statePattern": "Eau à {{temperature}} °C. Plaque à {{power}} W.",
+      "waiting": "Le régulateur attend le départ.",
+      "running": "L’essai est en cours.",
+      "proportionalGainHelp": "Règle la puissance pour chaque degré d’écart.",
+      "integralGainHelp": "Règle la vitesse à laquelle la puissance augmente tant que l’écart dure.",
+      "derivativeGainHelp": "Règle à quel point la plaque s’oppose aux variations de température.",
+      "showPreviousHelp": "Garde le dernier essai terminé dans le graphique et les résultats."
+    },
+    "proportional": {
       "screenSummary": {
-        "playArea": "La zone de jeu affiche le contenu principal de la simulation.",
-        "controlArea": "La zone de contrôle comporte un bouton Tout réinitialiser qui ramène la simulation à son état initial.",
-        "interactionHint": "Explorez la simulation en interagissant avec ses commandes."
+        "playArea": "La zone de jeu montre une tasse d’eau sur une plaque qui la chauffe ou la refroidit, des graphiques de la température et de la puissance en fonction du temps, et un tableau de résultats.",
+        "controlArea": "La zone de commande contient la consigne, le gain proportionnel, les pertes et une prédiction de la température finale.",
+        "interactionHint": "Prédisez où la température se stabilise, puis lancez l’essai."
       },
-      "currentDetails": "La simulation est dans son état initial.",
+      "currentDetailsPattern": "La consigne est de {{target}} °C. Le gain proportionnel est de {{gain}} et le taux de pertes de {{heatLoss}} watts par degré. {{progress}}",
       "controls": {
-        "exampleControl": "Contrôle d'exemple",
-        "resetAllHelp": "Ramène la simulation à son état initial."
+        "targetHelp": "Règle la température que vise le régulateur.",
+        "heatLossHelp": "Règle la chaleur que l’eau perd pour chaque degré au-dessus de la pièce.",
+        "questionHelp": "Votre prédiction est verrouillée au départ de l’essai."
+      }
+    },
+    "integralDerivative": {
+      "screenSummary": {
+        "playArea": "La zone de jeu montre une tasse d’eau sur une plaque, un graphique de sa température, un graphique des trois termes dont la somme est la puissance de la plaque, et un tableau de résultats.",
+        "controlArea": "La zone de commande contient les trois gains et une perturbation à mi-parcours.",
+        "interactionHint": "Lancez un essai avec le gain proportionnel seul. Ajoutez le gain intégral, puis le gain dérivé."
       },
-      "responses": {
-        "resetAll": "La simulation a été réinitialisée à son état initial."
+      "currentDetailsPattern": "La consigne est de 60 °C. Le gain proportionnel est de {{proportional}}, le gain intégral de {{integral}} et le gain dérivé de {{derivative}}. Après 120 s : {{disturbance}}. {{progress}}",
+      "controls": {
+        "disturbanceHelp": "Choisit ce qui perturbe la température à mi-parcours."
+      }
+    },
+    "stressTest": {
+      "screenSummary": {
+        "playArea": "La zone de jeu montre une tasse d’eau sur une plaque, des graphiques de température et de puissance, et un tableau qui compare l’essai à trois objectifs. Le couvercle s’ouvre après 120 s.",
+        "controlArea": "La zone de commande contient les trois gains, une option pour figer l’intégrale à la limite de puissance et trois difficultés à ajouter.",
+        "interactionHint": "Lancez l’essai, ajoutez les difficultés une à une et réglez de nouveau. Les objectifs sont un dépassement d’au plus 3 °C, un écart d’au plus 1 °C pendant les 60 dernières secondes et au plus 45 s à la limite de puissance."
+      },
+      "currentDetailsPattern": "La consigne est de 60 °C. Le gain proportionnel est de {{proportional}}, le gain intégral de {{integral}} et le gain dérivé de {{derivative}}. Activé : {{stresses}}. {{progress}}",
+      "noStresses": "aucune difficulté",
+      "controls": {
+        "noiseHelp": "Ajoute de petites erreurs aléatoires à chaque mesure.",
+        "delayHelp": "Le régulateur voit la température d’il y a 2 secondes.",
+        "powerLimitHelp": "La plaque peut chauffer ou refroidir avec au plus 400 watts.",
+        "antiWindupHelp": "Empêche le terme intégral de croître pendant que la plaque est à sa limite de puissance."
       }
     }
   },
   "preferences": {
-    "title": "Simulation",
-    "exampleToggle": "Exemple de bascule"
+    "title": "Simulation"
   }
 }

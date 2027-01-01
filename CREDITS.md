@@ -1,6 +1,6 @@
-# Credits — SceneryStackTemplate
+# Credits — PID Controller
 
-Reusable SceneryStack simulation template (one or N screens) with Vite, TypeScript, Biome, PWA support, and i18n scaffolding.
+An original OpenLyceum simulation of feedback control, with a cup of water on a heating and cooling plate.
 
 ## License
 

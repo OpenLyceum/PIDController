@@ -1,27 +1,150 @@
 {
-  "title": "Plantilla de Simulación",
+  "title": "Controlador PID",
   "screens": {
-    "sim": "Simulación"
+    "proportional": "Proporcional",
+    "integralDerivative": "Integral y derivada",
+    "stressTest": "Prueba de esfuerzo"
+  },
+  "common": {
+    "correct": "Sí.",
+    "incorrect": "No exactamente.",
+    "proportionalGain": "Ganancia proporcional",
+    "integralGain": "Ganancia integral",
+    "derivativeGain": "Ganancia derivativa",
+    "proportionalGainPattern": "{{value}} W/°C",
+    "integralGainPattern": "{{value}} W/(°C·s)",
+    "derivativeGainPattern": "{{value}} W·s/°C",
+    "degreesPattern": "{{value}} °C",
+    "secondsPattern": "{{value}} s",
+    "showPrevious": "Mostrar el ensayo anterior",
+    "temperatureTitle": "Temperatura (°C)",
+    "powerTitle": "Potencia (W)",
+    "time": "Tiempo (s)",
+    "water": "Agua",
+    "target": "Objetivo",
+    "sensor": "Sensor",
+    "power": "Placa",
+    "heatLoss": "Pérdida de calor",
+    "targetPattern": "Objetivo: {{value}} °C",
+    "waterPattern": "Agua: {{value}} °C",
+    "sensorPattern": "Sensor: {{value}} °C",
+    "powerPattern": "Placa: {{value}} W",
+    "heatLossPattern": "Pérdida: {{value}} W",
+    "lidOpens": "Se abre la tapa",
+    "coldWaterArrives": "Se añade agua fría",
+    "results": "Resultados",
+    "thisRun": "Este ensayo",
+    "previousRun": "Ensayo anterior",
+    "goal": "Meta",
+    "finalError": "Error final",
+    "overshoot": "Sobrepaso",
+    "settlingTime": "Tiempo de asentamiento",
+    "recoveryTime": "Tiempo de recuperación",
+    "neverSettled": "no se asentó",
+    "noDisturbance": "sin perturbación",
+    "trippedPattern": "El agua salió del intervalo de 0 a 80 °C a los {{time}} s y el interruptor de seguridad terminó el ensayo."
+  },
+  "proportional": {
+    "targetTemperature": "Objetivo",
+    "heatLossRate": "Tasa de pérdida",
+    "question": "La temperatura se asienta:",
+    "below": "por debajo del objetivo",
+    "at": "en el objetivo",
+    "above": "por encima del objetivo",
+    "instructions": "La sala está a 20 °C. Predice y pulsa reproducir.",
+    "settlesBelowPattern": "El agua se asienta {{error}} °C por debajo del objetivo. Pierde {{power}} W hacia la sala, y la placa los aporta solo porque hay un error. Sin error, la potencia sería cero.",
+    "settlesAbovePattern": "El agua se asienta {{error}} °C por encima del objetivo. Gana {{power}} W de la sala, y la placa los retira solo porque hay un error. Sin error, la potencia sería cero.",
+    "staysAt": "El objetivo es la temperatura de la sala, así que no se pierde calor ni hace falta potencia."
+  },
+  "integralDerivative": {
+    "proportionalTerm": "Proporcional",
+    "integralTerm": "Integral",
+    "derivativeTerm": "Derivativo",
+    "disturbance": "A los 120 s:",
+    "none": "no pasa nada",
+    "openLid": "se abre la tapa",
+    "addColdWater": "se añade agua fría",
+    "instructions": "Reproduce. Luego añade ganancia integral y, después, derivativa. Compara los ensayos.",
+    "notSettled": "La temperatura sigue cambiando cuando termina el ensayo.",
+    "steadyErrorPattern": "El agua queda {{error}} °C por debajo del objetivo. No hay término integral que elimine este error.",
+    "creepingPattern": "El agua aún está a {{error}} °C del objetivo. El término integral elimina el error, pero despacio.",
+    "onTargetPattern": "El agua alcanza el objetivo. El término integral aporta ahora {{power}} W, casi sin error."
+  },
+  "stressTest": {
+    "stresses": "Añade dificultades:",
+    "noise": "Sensor con ruido",
+    "delay": "Sensor con 2 s de retraso",
+    "powerLimit": "Límite de potencia de 400 W",
+    "antiWindup": "Parar la integral en el límite",
+    "request": "Solicitada",
+    "limit": "Límite",
+    "instructions": "Cumple las tres metas con todas las dificultades. La tapa se abre a los 120 s.",
+    "atMostPattern": "como máximo {{value}}",
+    "lateDeviation": "Mayor error, últimos 60 s",
+    "timeAtLimit": "Tiempo en el límite",
+    "goalsMetPattern": "Metas cumplidas: {{count}} de 3.",
+    "passed": "¡El controlador superó la prueba!",
+    "addStresses": "Ahora activa las dificultades que faltan.",
+    "windup": "Con la placa en su límite, el término integral siguió creciendo y luego llevó el agua más allá del objetivo. Esto se llama windup.",
+    "adviseOvershoot": "El agua superó demasiado el objetivo. Prueba con más ganancia derivativa o menos integral.",
+    "adviseTolerance": "Al final el agua no estaba lo bastante cerca del objetivo. Comprueba si se acercaba despacio o si oscilaba.",
+    "adviseLimitTime": "La placa pasó demasiado tiempo en su límite. Mira lo que pidió el controlador y baja una ganancia."
   },
   "a11y": {
-    "sim": {
+    "common": {
+      "resetAllHelp": "Devuelve esta pantalla a su estado inicial.",
+      "resetAll": "Pantalla restablecida.",
+      "stepBack": "Paso atrás",
+      "timePattern": "{{time}} s.",
+      "statePattern": "Agua a {{temperature}} °C. Placa a {{power}} W.",
+      "waiting": "El controlador espera para empezar.",
+      "running": "El ensayo está en marcha.",
+      "proportionalGainHelp": "Fija la potencia por cada grado de error.",
+      "integralGainHelp": "Fija la rapidez con que crece la potencia mientras dura un error.",
+      "derivativeGainHelp": "Fija cuánto se opone la placa a los cambios de temperatura.",
+      "showPreviousHelp": "Conserva el último ensayo terminado en la gráfica y los resultados."
+    },
+    "proportional": {
       "screenSummary": {
-        "playArea": "El área de juego muestra el contenido principal de la simulación.",
-        "controlArea": "El área de control tiene un botón Restablecer todo que devuelve la simulación a su estado inicial.",
-        "interactionHint": "Explora la simulación interactuando con sus controles."
+        "playArea": "El área de juego muestra una taza de agua sobre una placa que la calienta o enfría, gráficas de temperatura y potencia en el tiempo, y una tabla de resultados.",
+        "controlArea": "El área de control tiene el objetivo, la ganancia proporcional, la pérdida de calor y una predicción de dónde se asienta la temperatura.",
+        "interactionHint": "Predice dónde se asienta la temperatura y reproduce."
       },
-      "currentDetails": "La simulación está en su estado inicial.",
+      "currentDetailsPattern": "El objetivo es {{target}} °C. La ganancia proporcional es {{gain}} y la tasa de pérdida es {{heatLoss}} vatios por grado. {{progress}}",
       "controls": {
-        "exampleControl": "Control de ejemplo",
-        "resetAllHelp": "Devuelve la simulación a su estado inicial."
+        "targetHelp": "Fija la temperatura que busca el controlador.",
+        "heatLossHelp": "Fija el calor que pierde el agua por cada grado por encima de la sala.",
+        "questionHelp": "Tu predicción queda fijada cuando empieza el ensayo."
+      }
+    },
+    "integralDerivative": {
+      "screenSummary": {
+        "playArea": "El área de juego muestra una taza de agua sobre una placa, una gráfica de su temperatura, otra de los tres términos que suman la potencia de la placa, y una tabla de resultados.",
+        "controlArea": "El área de control tiene las tres ganancias y una perturbación a mitad del ensayo.",
+        "interactionHint": "Reproduce solo con ganancia proporcional. Luego añade la integral y después la derivativa."
       },
-      "responses": {
-        "resetAll": "La simulación se ha restablecido a su estado inicial."
+      "currentDetailsPattern": "El objetivo es 60 °C. La ganancia proporcional es {{proportional}}, la integral {{integral}} y la derivativa {{derivative}}. A los 120 s: {{disturbance}}. {{progress}}",
+      "controls": {
+        "disturbanceHelp": "Elige qué altera la temperatura a mitad del ensayo."
+      }
+    },
+    "stressTest": {
+      "screenSummary": {
+        "playArea": "El área de juego muestra una taza de agua sobre una placa, gráficas de temperatura y potencia, y una tabla que compara el ensayo con tres metas. La tapa se abre a los 120 s.",
+        "controlArea": "El área de control tiene las tres ganancias, una opción para parar la integral en el límite de potencia y tres dificultades que añadir.",
+        "interactionHint": "Reproduce, añade las dificultades una a una y reajusta. Las metas son un sobrepaso de 3 °C como máximo, un error de 1 °C como máximo en los últimos 60 s y 45 s como máximo en el límite de potencia."
+      },
+      "currentDetailsPattern": "El objetivo es 60 °C. La ganancia proporcional es {{proportional}}, la integral {{integral}} y la derivativa {{derivative}}. Activado: {{stresses}}. {{progress}}",
+      "noStresses": "ninguna dificultad",
+      "controls": {
+        "noiseHelp": "Añade pequeños errores aleatorios a cada lectura.",
+        "delayHelp": "El controlador ve la temperatura de hace 2 segundos.",
+        "powerLimitHelp": "La placa puede calentar o enfriar con 400 vatios como máximo.",
+        "antiWindupHelp": "Evita que el término integral crezca mientras la placa está en su límite de potencia."
       }
     }
   },
   "preferences": {
-    "title": "Simulación",
-    "exampleToggle": "Ejemplo de alternancia"
+    "title": "Simulación"
   }
 }
