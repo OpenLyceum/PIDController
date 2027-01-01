@@ -28,7 +28,7 @@ PID Controller (`pid-controller`) has three screens: Proportional, Integral and 
 
 ## Traps
 
-- **The thermal constants carry the lessons.** With a faster plate, the derivative term no longer cuts the overshoot and the stress test passes without it. `ControlRun.test.ts` and `StressTestModel.test.ts` check both; rerun them after any change.
+- **The thermal constants carry the lessons.** With a faster plate, the derivative term no longer cuts the overshoot and the stress test passes without it. `ControlRun.test.ts` checks the overshoot, and `StressTestModel.test.ts` that a fair share of gains passes; rerun them after any change.
 - **On the stress test, hardly any gains pass without anti-windup.** That is why `judgeRun` names windup before any other cause.
 - **Settling is measured against the final temperature, not the target,** because proportional control alone never reaches the target.
 - **The derivative acts on the reading, not on the error.** The signs agree, since the target never moves during a run.
